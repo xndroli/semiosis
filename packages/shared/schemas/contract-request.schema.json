@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "contract-request.schema.json",
+  "title": "ContractRequest",
+  "description": "A natural language contract submission request",
+  "type": "object",
+  "properties": {
+    "contractText": {
+      "type": "string",
+      "description": "The natural language contract to be evaluated",
+      "minLength": 1
+    },
+    "userId": {
+      "type": "string",
+      "description": "User identifier submitting the contract"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Submission timestamp"
+    }
+  },
+  "required": ["contractText", "userId", "timestamp"],
+  "additionalProperties": false
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@semiosis/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared type definitions and schemas",
+  "main": "types/index.ts",
+  "scripts": {
+    "build": "echo 'Types generated via root generate:types script'",
+    "clean": "rm -rf types/*.ts"
+  }
+}

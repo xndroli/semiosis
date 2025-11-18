@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "consensus-state.schema.json",
+  "title": "ConsensusState",
+  "description": "Current state of the multi-node consensus process",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "description": "Array of LLM nodes participating in consensus",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "type": "string",
+            "description": "Unique node identifier"
+          },
+          "position": {
+            "type": "object",
+            "description": "2D PCA-reduced position for visualization",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "required": ["x", "y"]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["thinking", "converged", "diverged", "slashed"],
+            "description": "Current node status"
+          }
+        },
+        "required": ["nodeId", "position", "status"]
+      }
+    },
+    "consensusReached": {
+      "type": "boolean",
+      "description": "Whether consensus has been reached"
+    },
+    "iteration": {
+      "type": "integer",
+      "description": "Current consensus iteration",
+      "minimum": 0
+    }
+  },
+  "required": ["nodes", "consensusReached", "iteration"],
+  "additionalProperties": false
+}
